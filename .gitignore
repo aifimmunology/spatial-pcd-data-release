@@ -44,6 +44,9 @@ visium/*
 visium/scripts/*
 !visium/scripts/Fig2_G_H/
 
+# Xenium scripts not yet part of the release
+xenium/scripts/*.py
+
 # Superseded analyses and Python bytecode
 **/archive/
 __pycache__/
