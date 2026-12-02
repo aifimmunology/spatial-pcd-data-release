@@ -44,6 +44,10 @@ visium/*
 visium/scripts/*
 !visium/scripts/Fig2_G_H/
 
+# Superseded analyses and Python bytecode
+**/archive/
+__pycache__/
+
 # LaminDB instance (database, artifact store) and its run-report cache
 .lamindb*
 .cache/
