@@ -13,13 +13,19 @@ stage an .h5ad:
     04_figures.py   figures                                   -> figures/*.png
     05_cutoff_sweep.py  diagnostic: how much does the cutoff move the UMAP?
 
-Run them directly:  python visium/scripts/spatial/01_qc.py
-Everything lands under visium/data/spatial-analysis/ (git-ignored).
+Run them directly:  python visium/scripts/Fig2_G_H/01_qc.py
+Everything lands under data/visium/spatial-analysis/ (git-ignored).
 """
 
 import os
+import sys
+from pathlib import Path
 
-import matplotlib
+# Scripts run from their own folder, so the repo root must be added to find config.py.
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+from config import VISIUM_DIR  # noqa: E402
+
+import matplotlib  # noqa: E402
 import pandas as pd
 
 # Scripts run headless; set the backend before pyplot is imported anywhere.
@@ -51,12 +57,10 @@ QC_METRICS = ["n_genes_by_counts", "total_counts", "pct_counts_mt"]
 QC_LABELS = ["Genes per spot", "UMI counts per spot", "% mitochondrial"]
 
 # --- Paths -----------------------------------------------------------------
-REPO = "/home/workspace/PCD_data"
-DATA = os.path.join(REPO, "visium", "data")
 INPUT_ROOT = os.path.expanduser("~/input")  # HISE read-only FUSE cache
 
-ANALYSIS = os.path.join(DATA, "spatial-analysis")
-OUTS_BASE = os.path.join(DATA, "outs")
+ANALYSIS = os.path.join(VISIUM_DIR, "spatial-analysis")
+OUTS_BASE = os.path.join(VISIUM_DIR, "outs")
 H5AD_DIR = os.path.join(ANALYSIS, "h5ad")
 FIG_DIR = os.path.join(ANALYSIS, "figures")
 TABLE_DIR = os.path.join(ANALYSIS, "tables")
