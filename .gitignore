@@ -10,6 +10,8 @@
 *.pkl
 *.rds
 *.RDS
+*.xlsx
+*.xls
 
 # Archives
 *.tar.gz
@@ -35,6 +37,12 @@
 # pixi environments
 .pixi/*
 !.pixi/config.toml
+
+# Visium: only the Fig 2 G/H scripts are part of the release
+visium/*
+!visium/scripts/
+visium/scripts/*
+!visium/scripts/Fig2_G_H/
 
 # LaminDB instance (database, artifact store) and its run-report cache
 .lamindb*
